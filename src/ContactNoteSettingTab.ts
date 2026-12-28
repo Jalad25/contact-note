@@ -337,13 +337,15 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 
 		grid.createDiv({
       cls: `setting-item-description ${this.plugin.manifest.id}-settings-fm-grid-desc`,
-      text: "Override the frontmatter property names this plugin reads from and writes to, and the lucide icons displayed for properties that show one. Leave a field blank to use the default. Renaming a property does not rewrite existing notes or base files. Existing base files that reference old property names will need to be updated manually. Turn a property off to hide it on contact cards and leave it out of new contact notes."
+      text: "Override the frontmatter property names this plugin reads from and writes to, the lucide icons displayed for properties that show one, and the labels shown above any details. Leave a field blank to use the default. Renaming a property does not rewrite existing notes or base files. Existing base files that reference old property names will need to be updated manually. Turn a property off to hide it on contact cards and leave it out of new contact notes."
     });
 
 		grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Enabled" });
     grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Property" });
     grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Override name" });
+		grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Label" });
     grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Icon" });
+
 
 		for (const field of this.plugin.contactNote.getFields()) {
       if (field.origin !== "builtin") continue;
@@ -378,6 +380,22 @@ export class ContactNoteSettingTab extends PluginSettingTab {
         void this.plugin.saveConfiguration();
       });
 
+      const labelCell = grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-cell` });
+      if (field.defaultLabel) {
+        const labelInput = labelCell.createEl("input", { type: "text" });
+        labelInput.placeholder = field.defaultLabel;
+        labelInput.value = this.plugin.configuration.frontmatterCustomizations[field.key]?.label ?? "";
+        labelInput.addEventListener("change", () => {
+          const trimmed = labelInput.value.trim();
+          const current = this.plugin.configuration.frontmatterCustomizations[field.key] ?? {};
+          const next: FrontmatterCustomization = { ...current };
+          if (trimmed && trimmed !== field.defaultLabel) next.label = trimmed;
+          else delete next.label;
+          this.setOrClearCustomization(field.key, next);
+          void this.plugin.saveConfiguration();
+        });
+      }
+
       const iconCell = grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-cell` });
       if (field.defaultIcon) {
         const iconPreview = iconCell.createSpan({ cls: `${this.plugin.manifest.id}-settings-icon-preview` });
@@ -410,7 +428,7 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 
 	// Set or clear frontmatter customizations
   private setOrClearCustomization(key: string, c: FrontmatterCustomization): void {
-    if (c.keyOverride || c.icon || c.disabled) {
+    if (c.keyOverride || c.icon || c.label || c.disabled) {
       this.plugin.configuration.frontmatterCustomizations[key] = c;
     } else {
       delete this.plugin.configuration.frontmatterCustomizations[key];

@@ -75,7 +75,7 @@ contact-note/
 ├── src/
 │   ├── main.ts                                # Plugin entry point, configuration, file events, view registration, ribbon, commands
 │   ├── Contact.ts                             # Runtime contact model (parsed frontmatter)
-│   ├── ContactNote.ts                         # On-disk contact note schema and the ContactNote class (built-in field list, key/icon resolution, customization application, template builder)
+│   ├── ContactNote.ts                         # On-disk contact note schema and the ContactNote class (built-in field list, key/icon/label resolution, customization application, template builder)
 │   ├── ContactCard.ts                         # Shared contact card builder (used by reading view, panel view, and bases view)
 │   ├── ContactsBase.ts                        # `.base` file builder and append-view mutator; owns DEFAULT_PROPERTY_ORDER
 │   ├── ContactNoteSettingTab.ts               # Settings tab UI; owns ContactNoteSettings and DEFAULT_SETTINGS
@@ -112,13 +112,13 @@ type ContactNoteConfiguration =
 
 `DEFAULT_CONFIGURATION` is the merged default of the two sub-defaults plus `schemaVersion`. `loadSettings()` runs the saved object through `migrate(...)` and then strips any keys not in `DEFAULT_CONFIGURATION`, so removed fields self-clean from `data.json` on the next save.
 
-`ContactNoteSettings` includes a `frontmatterCustomizations: Record<string, FrontmatterCustomization>` field that holds the per-field key/icon overrides and on/off state edited from the settings tab's customization grid. See [Frontmatter Customization](#frontmatter-customization) for how that map is consumed.
+`ContactNoteSettings` includes a `frontmatterCustomizations: Record<string, FrontmatterCustomization>` field that holds the per-field key/icon/label overrides and on/off state edited from the settings tab's customization grid. See [Frontmatter Customization](#frontmatter-customization) for how that map is consumed.
 
 ## Contact Note: Storage vs. Runtime
 
 The plugin splits contact-note concerns across two files:
 
-- **[`ContactNote.ts`](src/ContactNote.ts)** — the on-disk schema and the `ContactNote` class. Holds the canonical list of built-in fields (their kinds, origins, and default icons) and exposes `getFields()`, `getField(key)`, `getReadKey(field)`, `getIcon(field)`, `isEnabled(field)`, `applyCustomizations(...)`, and `buildContactNote(firstName, lastName, tag?)`. A single instance lives on the plugin as `plugin.contactNote`. Anything that needs to know *what a contact note looks like on disk*, or *what frontmatter key/icon to use for a built-in field*, should ask this instance.
+- **[`ContactNote.ts`](src/ContactNote.ts)** — the on-disk schema and the `ContactNote` class. Holds the canonical list of built-in fields (their kinds, origins, and default icons and labels) and exposes `getFields()`, `getField(key)`, `getReadKey(field)`, `getIcon(field)`, `getLabel(field)`, `isEnabled(field)`, `applyCustomizations(...)`, and `buildContactNote(firstName, lastName, tag?)`. A single instance lives on the plugin as `plugin.contactNote`. Anything that needs to know *what a contact note looks like on disk*, or *what frontmatter key/icon/label to use for a built-in field*, should ask this instance.
 - **[`Contact.ts`](src/Contact.ts)** — the runtime model. `Contact.fromCache(file, frontmatter, frontmatterLinks, contactNote)` walks the field list, reads each value through `contactNote.getReadKey(field)`, and exposes typed fields (`firstName`, `emails`, `socials`, etc.) plus `isValid` and `getFieldLink(readKey)` for fields the user wrote as `[[Target]]` in frontmatter. The card renderer, panel view, and bases view all consume `Contact` instances rather than raw frontmatter.
 
 Frontmatter values that come through YAML as `Date` objects (e.g., bare ISO dates like `1990-04-15`) are coerced to `YYYY-MM-DD` strings by `trimStr` in `Contact.ts`. All scalar fields end up as strings regardless of source type. There is no `Date` kind, and downstream code can assume `string` everywhere.
@@ -127,14 +127,14 @@ Adding or removing a built-in frontmatter field starts in `BUILTIN_FIELD_DEFS` (
 
 ## Frontmatter Customization
 
-Users can turn off any built-in field that is not `alwaysEnabled` (`firstName`, `middleName`, and `lastName` are), override the frontmatter key the plugin reads from / writes to for any built-in field, and (for fields with a `defaultIcon`) override the Lucide icon name shown on the contact card. Customizations live in `configuration.frontmatterCustomizations` as a `Record<key, { keyOverride?: string; icon?: string; disabled?: boolean }>` and are edited through the customization grid in [`ContactNoteSettingTab.ts`](src/ContactNoteSettingTab.ts).
+Users can turn off any built-in field that is not `alwaysEnabled` (`firstName`, `middleName`, and `lastName` are), override the frontmatter key the plugin reads from / writes to for any built-in field, override the Lucide icon name shown on the contact card (for fields with a `defaultIcon`), and override the label shown above the field's values (for fields with a `defaultLabel`). Customizations live in `configuration.frontmatterCustomizations` as a `Record<key, { keyOverride?: string; icon?: string; label?: string; disabled?: boolean }>` and are edited through the customization grid in [`ContactNoteSettingTab.ts`](src/ContactNoteSettingTab.ts).
 
 How it flows through the code:
 
 - On load and after every `saveConfiguration()`, [`main.ts`](src/main.ts) calls `plugin.contactNote.applyCustomizations(configuration.frontmatterCustomizations)`. That copies each override onto the matching `FieldDef` on the in-memory `ContactNote` instance.
-- `ContactNote.getReadKey(field)` returns the override if set, otherwise the field's stable internal key. `getIcon(field)` does the same for icons, falling back to `field.defaultIcon`.
+- `ContactNote.getReadKey(field)` returns the override if set, otherwise the field's stable internal key. `getIcon(field)` and `getLabel(field)` do the same for icons and detail labels, falling back to `field.defaultIcon` and `field.defaultLabel`.
 - `ContactNote.isEnabled(field)` returns `false` when the user has turned the field off. `Contact.update()` then treats the field as blank, so cards hide it, and `buildContactNote()` leaves it out of new notes. `buildContactCard()` also checks it for `photo`, because a blank photo would otherwise show the default icon. `disabled` is saved only when a field is off, so no migration is needed.
-- All read/write sites use these resolvers rather than the literal field name: [`Contact.update()`](src/Contact.ts), [`ContactNote.buildContactNote()`](src/ContactNote.ts), [`buildContactCard()`](src/ContactCard.ts) (icons + the missing-required-fields error), [`ContactsBasesView.onDataUpdated()`](src/views/ContactsBasesView.ts), and the YAML emitted by [`ContactsBase.ts`](src/ContactsBase.ts) (`getDefaultPropertyOrder` and the `sort` block).
+- All read/write sites use these resolvers rather than the literal field name: [`Contact.update()`](src/Contact.ts), [`ContactNote.buildContactNote()`](src/ContactNote.ts), [`buildContactCard()`](src/ContactCard.ts) (icons, detail labels, and the missing-required-fields error), [`ContactsBasesView.onDataUpdated()`](src/views/ContactsBasesView.ts), and the YAML emitted by [`ContactsBase.ts`](src/ContactsBase.ts) (`getDefaultPropertyOrder` and the `sort` block).
 
 What overrides intentionally do NOT touch:
 
@@ -143,7 +143,7 @@ What overrides intentionally do NOT touch:
 - The frontmatter filter editor in [`EditViewFilterModal`](src/modals/EditViewFilterModal.ts): it operates on raw frontmatter using whatever key the user types in, including keys of fields that are turned off.
 - `displayName` search: the panel search reads `displayName` from raw frontmatter, and new bases keep it in `order`, so contacts can still be found by it when it is turned off.
 
-When adding a new built-in field that should support customization, add it to `BUILTIN_FIELD_DEFS` with `origin: "builtin"`. The grid will pick it up automatically. Set `defaultIcon` only if the field renders an icon on the card; the grid uses `defaultIcon` to decide whether the icon column is editable for that row. Set `alwaysEnabled: true` only if the plugin cannot work without the field; the grid shows no toggle for it and `isEnabled(field)` always returns `true`.
+When adding a new built-in field that should support customization, add it to `BUILTIN_FIELD_DEFS` with `origin: "builtin"`. The grid will pick it up automatically. Set `defaultIcon` only if the field renders an icon on the card; the grid uses `defaultIcon` to decide whether the icon column is editable for that row. Set `defaultLabel` only if the field renders a label on the card; the grid uses it the same way for the label column. Set `alwaysEnabled: true` only if the plugin cannot work without the field; the grid shows no toggle for it and `isEnabled(field)` always returns `true`.
 
 ## Internal Links in Frontmatter Values
 
@@ -222,6 +222,7 @@ Currently, the project relies on manual testing within an Obsidian vault. When m
 - Loading a `data.json` from a previous schema version triggers migration on first start, after which the file is rewritten in the current shape with `schemaVersion` stamped. Removed fields are stripped on save.
 - Frontmatter customization: setting an override name for a built-in field causes new contact notes and newly created `.base` files to use the override; existing contact notes and existing `.base` files are unchanged. Setting a custom icon for frontmatter properties updates the contact card's icon for that field on the next render.
 - Turning built-in properties off: turning a property off hides it on contact cards in notes, the panel, and bases, and leaves it out of new contact notes; existing notes are unchanged, and turning it back on shows its values again. The off state and any key or icon override persist across reloads. Turning `photo` off removes the whole photo area, and a contact can still be found by `displayName` when it is off.
+- Custom detail labels: setting a label for socials, emails, or phone numbers shows it on contact cards in notes, the panel, and bases on the next render, whether or not details are shown as collapsible lists. Clearing it restores the default label. Custom labels persist across reloads.
 - Internal links in frontmatter properties: setting a link-aware field to `[[Target]]` where the target exists renders a clickable internal link on the contact card with hover-preview; setting it to `[[Missing]]` where no file exists renders the display text as plain text; setting it to plain text renders unchanged. The link rendering reflects target rename/create/delete on the next render.
 - The plugin renders and functions correctly in **both desktop and mobile**. All bugs, features, and UI changes should be verified against both before submission.
 - The plugin renders correctly in **both light and dark mode**. All bugs, features, and UI changes should be verified against both themes before submission.

@@ -192,11 +192,13 @@ If the `photo` path is not set, the contact card displays a default person icon 
 
 ### Collapsible Details
 
-By default, socials, emails, and phone numbers are always visible on the contact card. Enable **Show details as collapsible lists** in the plugin settings to show each one as a separate list that starts collapsed, labeled with its name. Click a label to expand or collapse its list.
+By default, socials, emails, and phone numbers are always visible on the contact card. Enable **Show details as collapsible lists** in the plugin settings to show each one as a separate list that starts collapsed, with its label as the heading. Click a label to expand or collapse its list.
 
 ### Detail Labels
 
 Socials, emails, and phone numbers each have a label above them on the contact card. Disable **Show detail labels** in the plugin settings to hide the labels. Labels are always shown when **Show details as collapsible lists** is enabled, since they are used to expand and collapse each list.
+
+The default labels are **Socials**, **Email**, and **Phone**. To use your own, fill in the **Label** column in the plugin settings. Custom labels are used in contact notes, the panel, and bases, whether or not details are shown as collapsible lists. See [Frontmatter Properties Customization](#frontmatter-properties-customization).
 
 ### Internal Links
 
@@ -262,7 +264,7 @@ When **Show contact details** is enabled, the panel also follows the **Show deta
 
 ### Detail Labels
 
-When **Show contact details** is enabled, the panel also follows the **Show detail labels** plugin setting. See [Detail Labels](#detail-labels).
+When **Show contact details** is enabled, the panel also follows the **Show detail labels** plugin setting and uses any custom labels. See [Detail Labels](#detail-labels), and [Frontmatter Properties Customization](#frontmatter-properties-customization) to change the label text.
 
 ## Contacts View in a Base
 
@@ -303,7 +305,7 @@ When **Show contact details** is enabled, base views also follow the **Show deta
 
 ### Detail Labels
 
-When **Show contact details** is enabled, base views also follow the **Show detail labels** plugin setting. An open base shows a change to this setting the next time it refreshes. See [Detail Labels](#detail-labels).
+When **Show contact details** is enabled, base views also follow the **Show detail labels** plugin setting and use any custom labels. An open base shows a change to these settings the next time it refreshes. See [Detail Labels](#detail-labels), and [Frontmatter Properties Customization](#frontmatter-properties-customization) to change the label text.
 
 ### Default New Base Configuration
 
@@ -407,13 +409,14 @@ The simplest way to add a contacts view to an existing base is to run **Add cont
 
 ### Frontmatter Properties Customization
 
-This section lets you turn built-in frontmatter properties on or off, override the property names the plugin reads from and writes to, and change the icons it displays for properties that show one.
+This section lets you turn built-in frontmatter properties on or off, override the property names the plugin reads from and writes to, and change the labels and icons it displays for properties that show them.
 
 | Column | What it does |
 |---|---|
 | Enabled | Whether the plugin uses the property. Turn it off to hide the property on contact cards and leave it out of new contact notes. |
 | Property | The plugin's built-in name for the property. This is fixed and is what the plugin uses internally. |
 | Override name | The frontmatter key the plugin will read from and write to instead of the built-in name. Leave blank to use the built-in name. |
+| Label | The text shown above socials, emails, or phone numbers on the contact card. Only these three properties have a label. Leave blank to use the default label. |
 | Icon | The [Lucide icon](https://lucide.dev/icons/) name shown beside the property's value(s) on the contact card. Leave blank to use the default icon. |
 
 #### Caveats
