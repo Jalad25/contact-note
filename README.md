@@ -190,6 +190,10 @@ The display name is resolved in the following order:
 
 If the `photo` path is not set, the contact card displays a default person icon in its place.
 
+### Collapsible Details
+
+By default, socials, emails, and phone numbers are always visible on the contact card. Enable **Show details as collapsible lists** in the plugin settings to show each one as a separate list that starts collapsed, labeled with its name and number of entries (e.g. `Emails (3)`). Click a label to expand or collapse its list.
+
 ### Internal Links
 
 The `title`, `company`, and `department` properties accept Obsidian internal links (`[[Some Note]]` or `[[some-note|Display Text]]`). When the linked note exists in the vault, the contact card renders the value as a clickable internal link with hover preview support. When the linked note does not exist, the card renders the display text as plain text.
@@ -248,6 +252,10 @@ Filters apply to any frontmatter property, including custom fields not used by t
 
 Select any letter in the alphabet bar to filter contacts whose last name starts with that letter. Select the same letter again to clear the filter.
 
+### Collapsible Details
+
+When **Show contact details** is enabled, the panel also follows the **Show details as collapsible lists** plugin setting. Expanding a list does not open the contact note. See [Collapsible Details](#collapsible-details).
+
 ## Contacts View in a Base
 
 There are two commands for adding a contacts view to a base:
@@ -280,6 +288,10 @@ The contacts view exposes three toggles in the Bases options panel under **Displ
 
 > [!IMPORTANT]
 > Though the Contacts view looks simliar to the Obsidian Bases built-in Cards View, the Contacts View will not change what it displays in the card based off the Properties selected (or `order` set in the raw `.base` file). The card will only change its display based on the display options set.
+
+### Collapsible Details
+
+When **Show contact details** is enabled, base views also follow the **Show details as collapsible lists** plugin setting. Expanding a list does not open the contact note. An open base shows a change to this setting the next time it refreshes. See [Collapsible Details](#collapsible-details).
 
 ### Default New Base Configuration
 
@@ -378,6 +390,7 @@ The simplest way to add a contacts view to an existing base is to run **Add cont
 | Setting | Description | Default |
 |---|---|---|
 | Show last modified date | Show the date the contact note was last modified in the top-left corner of the contact card. Applies only to the card rendered inside a contact note, not the panel or base views. | Enabled |
+| Show details as collapsible lists | Show socials, emails, and phone numbers as separate lists that start collapsed. Applies anywhere contact details are shown, including the panel and base views. | Disabled |
 
 ### Frontmatter Properties Customization
 
