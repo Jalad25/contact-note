@@ -62,6 +62,7 @@ export class ContactsBasesView extends BasesView {
     const condensed = (this.config.get("condensed") as boolean) ?? true;
     let showDetails = (this.config.get("showDetails") as boolean) ?? false;
     const lastNameFirst = (this.config.get("lastNameFirst") as boolean) ?? true;
+		const collapsibleDetails = this.plugin.configuration.collapsibleDetails;
 
 		// Hide showDetails if condensed
     if (condensed && showDetails) {
@@ -122,7 +123,7 @@ export class ContactsBasesView extends BasesView {
           this.plugin.contactNote,
           groupContainer,
           contact,
-          { condensed, clickable: true, showDetails, lastNameFirst: lastNameFirst },
+          { condensed, clickable: true, showDetails, lastNameFirst: lastNameFirst, collapsibleDetails: collapsibleDetails },
         );
       }
     }

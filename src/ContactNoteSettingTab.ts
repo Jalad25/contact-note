@@ -21,6 +21,7 @@ export interface ContactNoteSettings {
   viewName: string;
   baseFolderPath: string;
   showLastModified: boolean;
+	collapsibleDetails: boolean;
   frontmatterCustomizations: Record<string, FrontmatterCustomization>;
 }
 
@@ -46,6 +47,7 @@ export const DEFAULT_SETTINGS: ContactNoteSettings = {
   viewName: "Contacts",
   baseFolderPath: "",
   showLastModified: true,
+	collapsibleDetails: false,
   frontmatterCustomizations: {}
 };
 
@@ -158,6 +160,7 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 			.setHeading();
 
 		this.renderToggleSetting(containerEl, "Show last modified date", "Show the date the contact note was last modified in the top-left corner of the contact card. Applies only to the card rendered inside a contact note, not the panel or base views.", "showLastModified", false);
+		this.renderToggleSetting(containerEl, "Show details as collapsible lists", "Show socials, emails, and phone numbers as separate lists that start collapsed. Applies anywhere contact details are shown, including the panel and base views.", "collapsibleDetails", false);
 
     /* Frontmatter Properties Customization */
     new Setting(containerEl)
@@ -299,7 +302,8 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 			type: "group",
 			heading: "Contact card",
 			items: [
-				{ name: "Show last modified date", desc: "Show the date the contact note was last modified in the top-left corner of the contact card. Applies only to the card rendered inside a contact note, not the panel or base views.", control: { type: "toggle", key: "showLastModified" } }
+				{ name: "Show last modified date", desc: "Show the date the contact note was last modified in the top-left corner of the contact card. Applies only to the card rendered inside a contact note, not the panel or base views.", control: { type: "toggle", key: "showLastModified" } },
+				{ name: "Show details as collapsible lists", desc: "Show socials, emails, and phone numbers as separate lists that start collapsed. Applies anywhere contact details are shown, including the panel and base views.", control: { type: "toggle", key: "collapsibleDetails" } }
 			]
 		});
 

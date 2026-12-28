@@ -335,10 +335,11 @@ export class ContactsView extends ItemView {
     const condensed = this.plugin.configuration.condensedList;
     const lastNameFirst = this.plugin.configuration.lastNameFirst;
 		const showDetails = this.plugin.configuration.showContactDetails;
+		const collapsibleDetails = this.plugin.configuration.collapsibleDetails;
 
 		// Build contact cards
     for (const contact of filtered) {
-      buildContactCard(this.plugin.manifest.id, this.plugin.app, this.plugin.contactNote, container, contact, { condensed, clickable: true, showDetails: showDetails, lastNameFirst: lastNameFirst });
+      buildContactCard(this.plugin.manifest.id, this.plugin.app, this.plugin.contactNote, container, contact, { condensed, clickable: true, showDetails: showDetails, lastNameFirst: lastNameFirst, collapsibleDetails: collapsibleDetails });
     }
   }
 }
