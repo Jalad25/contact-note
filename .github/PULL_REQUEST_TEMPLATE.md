@@ -1,3 +1,5 @@
+<!-- PR title format: type(scope): description, e.g. feat(card): add property -->
+
 <!--
 Thanks for opening a pull request! Please fill out the sections below.
 
@@ -25,6 +27,7 @@ Closes #
 - [ ] Breaking change (fix or feature that changes existing behavior)
 - [ ] Documentation
 - [ ] Refactor (no functional change)
+- [ ] Maintenance (templates, workflows, dependencies)
 
 ## Changes
 
@@ -38,7 +41,7 @@ Closes #
 
 ## Checklist
 
-- [ ] I have read the [contributing guidelines](../CONTRIBUTING.md).
+- [ ] I have read the [contributing guidelines](https://github.com/Jalad25/contact-note/blob/main/CONTRIBUTING.md).
 - [ ] `npm run lint` passes.
 - [ ] `npm run build` passes with no TypeScript errors.
 - [ ] I have tested these changes in a local Obsidian vault.

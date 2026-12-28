@@ -1,3 +1,5 @@
+<!-- PR title format: type(scope): description, e.g. feat(card): add property -->
+
 <!-- Template for a bug fix. Append ?template=bugfix.md to the PR URL to use this template. -->
 
 ## Summary
@@ -36,7 +38,7 @@ Fixes #
 
 ## Checklist
 
-- [ ] I have read the [contributing guidelines](../../CONTRIBUTING.md).
+- [ ] I have read the [contributing guidelines](https://github.com/Jalad25/contact-note/blob/main/CONTRIBUTING.md).
 - [ ] This PR is linked to a bug report issue.
 - [ ] I have reproduced the bug before this change and confirmed it no longer occurs after.
 - [ ] `npm run lint` passes.

@@ -1,3 +1,5 @@
+<!-- PR title format: type(scope): description, e.g. feat(card): add property -->
+
 <!-- Template for a documentation-only change. Append ?template=docs.md to the PR URL to use this template. -->
 
 ## Summary
@@ -20,7 +22,7 @@
 
 ## Checklist
 
-- [ ] I have read the [contributing guidelines](../../CONTRIBUTING.md).
+- [ ] I have read the [contributing guidelines](https://github.com/Jalad25/contact-note/blob/main/CONTRIBUTING.md).
 - [ ] No source code under `src/` has been changed in this PR.
 - [ ] No changes have been made to `styles.css`.
 - [ ] Internal links and anchors still resolve correctly.
