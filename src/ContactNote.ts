@@ -13,21 +13,24 @@ export interface FieldDef {
   allowsInternalLink?: boolean;
   keyOverride?: string;
   icon?: string;
+	disabled?: boolean;
+	alwaysEnabled?: boolean;
 }
 
 export interface FrontmatterCustomization {
   keyOverride?: string;
   icon?: string;
+	disabled?: boolean;
 }
 
 //#endregion
 
 //#region Constants
 
-const BUILTIN_FIELD_DEFS: readonly Omit<FieldDef, "keyOverride" | "icon">[] = [
-  { key: "firstName", kind: "scalar", origin: "builtin" },
-  { key: "middleName", kind: "scalar", origin: "builtin" },
-  { key: "lastName", kind: "scalar", origin: "builtin" },
+const BUILTIN_FIELD_DEFS: readonly Omit<FieldDef, "keyOverride" | "icon" | "disabled">[] = [
+  { key: "firstName", kind: "scalar", origin: "builtin", alwaysEnabled: true },
+  { key: "middleName", kind: "scalar", origin: "builtin", alwaysEnabled: true },
+  { key: "lastName", kind: "scalar", origin: "builtin", alwaysEnabled: true },
   { key: "displayName", kind: "scalar", origin: "builtin" },
   { key: "company", kind: "scalar", origin: "builtin", allowsInternalLink: true, defaultIcon: "building-2" },
   { key: "department", kind: "scalar", origin: "builtin", allowsInternalLink: true, defaultIcon: "network" },
@@ -72,6 +75,11 @@ export class ContactNote {
     return field.keyOverride && field.keyOverride.trim() ? field.keyOverride.trim() : field.key;
   }
 
+  // Whether the plugin uses the field
+  isEnabled(field: FieldDef): boolean {
+    return field.alwaysEnabled === true || !field.disabled;
+  }
+
   /* Lucide icon name to display alongside the field's value(s). Returns the
      user's custom icon if set, otherwise the field's default. May be undefined
      for fields that don't render an icon. */
@@ -88,6 +96,7 @@ export class ContactNote {
       const icon = c?.icon?.trim();
       field.keyOverride = keyOverride ? keyOverride : undefined;
       field.icon = icon ? icon : undefined;
+			field.disabled = c?.disabled === true;
     }
   }
 
@@ -95,6 +104,7 @@ export class ContactNote {
     const lines: string[] = ["---"];
 
     for (const field of this.fields) {
+			if (!this.isEnabled(field)) continue;
       if (field.kind === "socials") {
         lines.push(`${this.getReadKey(field)}:`);
         for (const platform of SOCIAL_PLATFORMS) {

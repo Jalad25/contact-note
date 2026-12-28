@@ -311,13 +311,18 @@ export class ContactsView extends ItemView {
       (f) => f.property.trim() !== ""
     );
 
+		// Search the frontmatter value so contacts are still found when displayName is turned off
+		const displayNameField = this.plugin.contactNote.getField("displayName");
+		const displayNameKey = displayNameField ? this.plugin.contactNote.getReadKey(displayNameField) : "displayName";
+
 		// Run through filters and sort
     const filtered = [...this.contacts.values()]
       .filter((contact) => {
         if (viewFilters.some((f) => !matchesFilter(contact.rawFrontmatter, f))) return false;
         if (letter && !contact.lastName.toUpperCase().startsWith(letter)) return false;
         if (!query) return true;
-        return [contact.firstName, contact.lastName, contact.middleName, contact.displayName]
+				const displayName = contact.rawFrontmatter[displayNameKey];
+        return [contact.firstName, contact.lastName, contact.middleName, typeof displayName === "string" ? displayName : ""]
           .some((v) => v.toLowerCase().includes(query));
       })
       .sort(compareContacts);
