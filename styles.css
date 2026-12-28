@@ -182,6 +182,30 @@
   text-decoration: underline;
 }
 
+/* Collapsible Details */
+.contact-note-card-collapsible {
+  width: 100%;
+}
+
+.contact-note-card-collapsible-summary {
+  width: fit-content;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.contact-note-card-collapsible-summary:hover {
+  color: var(--text-normal);
+}
+
+.contact-note-card-collapsible[open] > .contact-note-card-collapsible-summary {
+  margin-bottom: 4px;
+}
+
+.contact-note-card-collapsible > div {
+  padding-inline-start: 16px;
+}
+
 /* Socials, Emails, and Phone Numbers */
 .contact-note-card-emails,
 .contact-note-card-phones,
