@@ -70,7 +70,7 @@ export class Contact {
 
     for (const field of contactNote.getFields()) {
       if (field.kind === "socials") continue;
-      const raw = frontmatter[contactNote.getReadKey(field)];
+			const raw = contactNote.isEnabled(field) ? frontmatter[contactNote.getReadKey(field)] : undefined;
       if (field.kind === "scalar") {
         (this as unknown as Record<string, string>)[field.key] = trimStr(raw);
       } else {
@@ -81,7 +81,7 @@ export class Contact {
     this.socials = [];
     const socialsField = contactNote.getField("socials");
     const socialsKey = socialsField ? contactNote.getReadKey(socialsField) : "socials";
-    const socialsRaw = frontmatter[socialsKey];
+		const socialsRaw = socialsField && !contactNote.isEnabled(socialsField) ? undefined : frontmatter[socialsKey];
     if (Array.isArray(socialsRaw)) {
       for (const item of socialsRaw) {
         if (item && typeof item === "object") {

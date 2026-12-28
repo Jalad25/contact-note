@@ -418,7 +418,7 @@ body:not(.is-phone) .vertical-tab-nav-item[data-setting-id="contact-note"] {
 
 .contact-note-settings-fm-grid {
 	display: grid;
-	grid-template-columns: auto 1fr 1fr;
+	grid-template-columns: auto auto 1fr 1fr;
 	gap: var(--size-4-2);
 	align-items: center;
 	margin-top: var(--size-4-2);
@@ -456,6 +456,11 @@ body:not(.is-phone) .vertical-tab-nav-item[data-setting-id="contact-note"] {
 	height: 20px;
 	color: var(--text-muted);
 	flex-shrink: 0;
+}
+
+.contact-note-settings-fm-grid-desc {
+	grid-column: 1 / -1;
+	margin-bottom: 5px;
 }
 
 /* #endregion */

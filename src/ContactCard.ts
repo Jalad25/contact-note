@@ -121,23 +121,26 @@ export function buildContactCard(
   }
 
   /* Photo */
-  const photoContainer = card.createDiv({ cls: `${pluginId}-card-photo` });
-  if (contact.photo) {
-    const photoFile = app.vault.getAbstractFileByPath(contact.photo);
-    if (photoFile instanceof TFile) {
-      const img = photoContainer.createEl("img", { cls: `${pluginId}-card-photo-img` });
-      img.src = app.vault.getResourcePath(photoFile);
-      img.alt = displayName || "Contact photo";
-    } else {
+	const photoField = contactNote.getField("photo");
+  if (!photoField || contactNote.isEnabled(photoField)) {
+		const photoContainer = card.createDiv({ cls: `${pluginId}-card-photo` });
+		if (contact.photo) {
+			const photoFile = app.vault.getAbstractFileByPath(contact.photo);
+			if (photoFile instanceof TFile) {
+				const img = photoContainer.createEl("img", { cls: `${pluginId}-card-photo-img` });
+				img.src = app.vault.getResourcePath(photoFile);
+				img.alt = displayName || "Contact photo";
+			} else {
+				setIcon(photoContainer, "user-round");
+				photoContainer.children[0].classList.add(`${pluginId}-card-photo-default`);
+				photoContainer.children[0].classList.remove("svg-icon");
+			}
+		} else {
 			setIcon(photoContainer, "user-round");
 			photoContainer.children[0].classList.add(`${pluginId}-card-photo-default`);
 			photoContainer.children[0].classList.remove("svg-icon");
-  	}
-  } else {
-    setIcon(photoContainer, "user-round");
-    photoContainer.children[0].classList.add(`${pluginId}-card-photo-default`);
-		photoContainer.children[0].classList.remove("svg-icon");
-  }
+		}
+	}
 
   /* Name, Company, and Title */
   const infoEl = card.createDiv({ cls: `${pluginId}-card-info` });

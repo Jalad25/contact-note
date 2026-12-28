@@ -96,7 +96,7 @@ Both surfaces render the same contact cards and offer the same display options (
 All fields are optional except `firstName` and `lastName`.
 
 > [!NOTE]
-> Any of the property names below can be renamed to suit your existing notes. See [Frontmatter Properties Customization](#frontmatter-properties-customization) in the Settings Reference.
+> Any of the property names below can be renamed to suit your existing notes, and any except `firstName`, `middleName`, and `lastName` can be turned off. See [Frontmatter Properties Customization](#frontmatter-properties-customization) in the Settings Reference.
 
 | Field | Type | Description |
 |---|---|---|
@@ -183,12 +183,12 @@ In reading mode, any contact note with a valid `firstName` and `lastName` frontm
 
 The display name is resolved in the following order:
 
-1. `displayName` if set
+1. `displayName` if set and not turned off in the plugin settings
 2. `firstName` + `middleName` + `lastName`
 
 ### Photo Display
 
-If the `photo` path is not set, the contact card displays a default person icon in its place.
+If the `photo` path is not set, the contact card displays a default person icon in its place. If the `photo` property is turned off in the plugin settings, the card has no photo area at all.
 
 ### Collapsible Details
 
@@ -394,7 +394,6 @@ The simplest way to add a contacts view to an existing base is to run **Add cont
 | Setting | Description | Default |
 |---|---|---|
 | New base folder path | Folder where new contacts bases are created, relative to the vault root. Leave empty to place them in the vault root. | *(empty)* |
-| Show detail labels | Show a label above socials, emails, and phone numbers. Labels are always shown when details are collapsible lists. Applies anywhere contact details are shown, including the panel and base views. | Enabled |
 
 > The base file name and the in-base view name are entered in the dialog opened by **Create new base with contacts view** or **Add contacts view to base**, not in settings.
 
@@ -404,13 +403,15 @@ The simplest way to add a contacts view to an existing base is to run **Add cont
 |---|---|---|
 | Show last modified date | Show the date the contact note was last modified in the top-left corner of the contact card. Applies only to the card rendered inside a contact note, not the panel or base views. | Enabled |
 | Show details as collapsible lists | Show socials, emails, and phone numbers as separate lists that start collapsed. Applies anywhere contact details are shown, including the panel and base views. | Disabled |
+| Show detail labels | Show a label above socials, emails, and phone numbers. Labels are always shown when details are collapsible lists. Applies anywhere contact details are shown, including the panel and base views. | Enabled |
 
 ### Frontmatter Properties Customization
 
-This section lets you override the frontmatter property names the plugin reads from and writes to, and the icons it displays for properties that show one.
+This section lets you turn built-in frontmatter properties on or off, override the property names the plugin reads from and writes to, and change the icons it displays for properties that show one.
 
 | Column | What it does |
 |---|---|
+| Enabled | Whether the plugin uses the property. Turn it off to hide the property on contact cards and leave it out of new contact notes. |
 | Property | The plugin's built-in name for the property. This is fixed and is what the plugin uses internally. |
 | Override name | The frontmatter key the plugin will read from and write to instead of the built-in name. Leave blank to use the built-in name. |
 | Icon | The [Lucide icon](https://lucide.dev/icons/) name shown beside the property's value(s) on the contact card. Leave blank to use the default icon. |
@@ -420,6 +421,10 @@ This section lets you override the frontmatter property names the plugin reads f
 - **Existing notes are not rewritten.** Renaming `emails` to `email` does not touch any contact note already in your vault. Notes still using the old name will stop being read until you either rename them by hand or change the override back.
 - **Existing `.base` files are not rewritten either.** A base created before you changed an override still references the old property name in its `order` (properties) and `sort`. New bases created via **Create new base with contacts view** or **Add contacts view to base** pick up the current override.
 - **Icons are restricted to Lucide names.** Obsidian ships with the [Lucide](https://lucide.dev/icons/) icon set built in, so any name listed there can be used. Names not in that set will render nothing.
+- **Turning a property off does not change existing notes.** Its values stay in the frontmatter and show again when you turn it back on.
+- **First, middle, and last name cannot be turned off.** They identify the contact and name the file.
+- **`displayName` is still searchable when off.** The card shows the first, middle, and last name instead, but you can still find the contact by its `displayName`.
+- **Filters still work on properties that are off.** View filters and base filters read the note's frontmatter directly.
 
 ## Contributing
 
