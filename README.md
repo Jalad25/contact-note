@@ -192,7 +192,7 @@ If the `photo` path is not set, the contact card displays a default person icon 
 
 ### Collapsible Details
 
-By default, socials, emails, and phone numbers are always visible on the contact card. Enable **Show details as collapsible lists** in the plugin settings to show each one as a separate list that starts collapsed, labeled with its name and number of entries (e.g. `Emails (3)`). Click a label to expand or collapse its list.
+By default, socials, emails, and phone numbers are always visible on the contact card. Enable **Show details as collapsible lists** in the plugin settings to show each one as a separate list that starts collapsed, labeled with its name. Click a label to expand or collapse its list.
 
 ### Internal Links
 
