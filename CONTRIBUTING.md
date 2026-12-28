@@ -44,7 +44,7 @@ For usage questions, configuration help, or sharing how you use the plugin, plea
 
 ### Once you are ready to code...
 
-1. **Fork** the repository and create your branch from `master`.
+1. **Fork** the repository and create your branch from `main`.
 2. **Follow the development setup** in [DEVELOPMENT.md](DEVELOPMENT.md).
 3. **Make your changes** in a clear, focused commit history.
 4. **Add a schema migration** if your change alters the on-disk shape of `ContactNoteConfiguration` (renamed/removed fields, restructured values). See [Configuration Schema Migrations](DEVELOPMENT.md#configuration-schema-migrations).
@@ -63,10 +63,10 @@ For more specific changes, you can use one of the specialized templates:
 
 | Type of change | Template URL parameter |
 |---|---|
-| New feature | [`?template=feature.md`](https://github.com/Jalad25/contact-note/compare/master...master?template=feature.md&quick_pull=1) |
-| Bug fix | [`?template=bugfix.md`](https://github.com/Jalad25/contact-note/compare/master...master?template=bugfix.md&quick_pull=1) |
-| Documentation | [`?template=docs.md`](https://github.com/Jalad25/contact-note/compare/master...master?template=docs.md&quick_pull=1) |
-| Refactor | [`?template=refactor.md`](https://github.com/Jalad25/contact-note/compare/master...master?template=refactor.md&quick_pull=1) |
+| New feature | [`?template=feature.md`](https://github.com/Jalad25/contact-note/compare/main...main?template=feature.md&quick_pull=1) |
+| Bug fix | [`?template=bugfix.md`](https://github.com/Jalad25/contact-note/compare/main...main?template=bugfix.md&quick_pull=1) |
+| Documentation | [`?template=docs.md`](https://github.com/Jalad25/contact-note/compare/main...main?template=docs.md&quick_pull=1) |
+| Refactor | [`?template=refactor.md`](https://github.com/Jalad25/contact-note/compare/main...main?template=refactor.md&quick_pull=1) |
 
 ## License
 
