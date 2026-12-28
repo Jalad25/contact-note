@@ -171,11 +171,6 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 			.setName("Frontmatter properties customization")
 			.setHeading();
 
-    containerEl.createEl("p", {
-      text: "Override the frontmatter property names this plugin reads from and writes to, and the lucide icons displayed for properties that show one. Leave a field blank to use the default. Renaming a property does not rewrite existing notes or base files. Existing base files that reference old property names will need to be updated manually. Turn a property off to hide it on contact cards and leave it out of new contact notes.",
-      cls: "setting-item-description",
-    });
-
 		this.renderFrontmatterGrid(containerEl);
   }
 
@@ -318,7 +313,6 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 			heading: "Frontmatter properties customization",
 			items: [
 				{ name: " ",
-					desc: "Override the frontmatter property names this plugin reads from and writes to, and the lucide icons displayed for properties that show one. Leave a field blank to use the default. Renaming a property does not rewrite existing notes or base files. Existing base files that reference old property names will need to be updated manually. Turn a property off to hide it on contact cards and leave it out of new contact notes.",
 					render: (setting) => {
 						setting.settingEl.empty();
 						setting.settingEl.addClass(`${this.plugin.manifest.id}-settings-fm-grid-row`);
@@ -340,6 +334,11 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 	// Render frontmatter grid with customization settings
   private renderFrontmatterGrid(containerEl: HTMLElement): void {
     const grid = containerEl.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid` });
+
+		grid.createDiv({
+      cls: `setting-item-description ${this.plugin.manifest.id}-settings-fm-grid-desc`,
+      text: "Override the frontmatter property names this plugin reads from and writes to, and the lucide icons displayed for properties that show one. Leave a field blank to use the default. Renaming a property does not rewrite existing notes or base files. Existing base files that reference old property names will need to be updated manually. Turn a property off to hide it on contact cards and leave it out of new contact notes."
+    });
 
 		grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Enabled" });
     grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Property" });

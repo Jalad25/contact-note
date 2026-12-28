@@ -458,6 +458,11 @@ body:not(.is-phone) .vertical-tab-nav-item[data-setting-id="contact-note"] {
 	flex-shrink: 0;
 }
 
+.contact-note-settings-fm-grid-desc {
+	grid-column: 1 / -1;
+	margin-bottom: 5px;
+}
+
 /* #endregion */
 
 /* #endregion */
