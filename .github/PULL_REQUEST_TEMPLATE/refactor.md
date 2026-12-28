@@ -1,3 +1,5 @@
+<!-- PR title format: type(scope): description, e.g. feat(card): add property -->
+
 <!-- Template for a refactor with no user-facing behavior change. Append ?template=refactor.md to the PR URL to use this template. -->
 
 ## Summary
@@ -28,7 +30,7 @@
 
 ## Checklist
 
-- [ ] I have read the [contributing guidelines](../../CONTRIBUTING.md).
+- [ ] I have read the [contributing guidelines](https://github.com/Jalad25/contact-note/blob/main/CONTRIBUTING.md).
 - [ ] This PR contains no user-facing behavior changes.
 - [ ] `npm run lint` passes.
 - [ ] `npm run build` passes with no TypeScript errors.
