@@ -148,8 +148,8 @@
 /* Details */
 .contact-note-card-details {
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(160px, (100% - 64px) / 3), 1fr));
   gap: 6px 32px;
   padding-top: 4px;
   border-top: 1px solid var(--background-modifier-border);
@@ -174,12 +174,20 @@
 }
 
 .contact-note-card-detail-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: var(--font-ui-small);
   text-decoration: none;
 }
 
 .contact-note-card-detail-value:hover {
   text-decoration: underline;
+}
+
+.contact-note-card-details-label {
+  margin-bottom: 4px;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
 }
 
 /* Collapsible Details */
@@ -204,16 +212,6 @@
 
 .contact-note-card-collapsible > div {
   padding-inline-start: 16px;
-}
-
-.contact-note-card-details-collapsible {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(max(160px, (100% - 64px) / 3), 1fr));
-}
-
-.contact-note-card-collapsible .contact-note-card-detail-value {
-  min-width: 0;
-  overflow-wrap: anywhere;
 }
 
 /* Socials, Emails, and Phone Numbers */

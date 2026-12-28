@@ -187,13 +187,9 @@ export function buildContactCard(
   if (contact.emails.length > 0 || contact.phoneNumbers.length > 0 || contact.socials.length > 0) {
     const detailsEl = card.createDiv({ cls: `${pluginId}-card-details` });
 
-		if (collapsibleDetails) detailsEl.addClass(`${pluginId}-card-details-collapsible`);
-
     // Socials
     if (contact.socials.length > 0) {
-			const socialsEl = collapsibleDetails
-  			? createCollapsibleDetailsSection(pluginId, detailsEl, "socials", "Socials", contact.socials.length)
-  			: detailsEl.createDiv({ cls: `${pluginId}-card-socials` });
+			      const socialsEl = createDetailsSection(pluginId, detailsEl, "socials", "Socials", collapsibleDetails);
       for (const social of contact.socials) {
         const row = socialsEl.createDiv({ cls: `${pluginId}-card-detail-row` });
         const iconEl = row.createSpan({ cls: `${pluginId}-card-detail-icon` });
@@ -216,9 +212,7 @@ export function buildContactCard(
     // Emails
     if (contact.emails.length > 0) {
       const emailsField = contactNote.getField("emails");
-			const emailsEl = collapsibleDetails
-  			? createCollapsibleDetailsSection(pluginId, detailsEl, "emails", "Emails", contact.emails.length)
-  			: detailsEl.createDiv({ cls: `${pluginId}-card-emails` });
+			const emailsEl = createDetailsSection(pluginId, detailsEl, "emails", "Emails", collapsibleDetails);
       for (const email of contact.emails) {
         const row = emailsEl.createDiv({ cls: `${pluginId}-card-detail-row` });
         const emailIcon = row.createSpan({ cls: `${pluginId}-card-detail-icon` });
@@ -230,9 +224,7 @@ export function buildContactCard(
     // Phone Numbers
     if (contact.phoneNumbers.length > 0) {
       const phoneNumbersField = contactNote.getField("phoneNumbers");
-			const phonesEl = collapsibleDetails
-  			? createCollapsibleDetailsSection(pluginId, detailsEl, "phones", "Phone numbers", contact.phoneNumbers.length)
-  			: detailsEl.createDiv({ cls: `${pluginId}-card-phones` });
+			const phonesEl = createDetailsSection(pluginId, detailsEl, "phones", "Phone numbers", collapsibleDetails);
       for (const phone of contact.phoneNumbers) {
         const row = phonesEl.createDiv({ cls: `${pluginId}-card-detail-row` });
         const phoneIcon = row.createSpan({ cls: `${pluginId}-card-detail-icon` });
@@ -251,22 +243,30 @@ export function buildContactCard(
 
 //#region Utilities
 
-function createCollapsibleDetailsSection(
+function createDetailsSection(
   pluginId: string,
   parent: HTMLElement,
-  name: string,
+  property: string,
   label: string,
-  count: number,
+  collapsible: boolean,
 ): HTMLElement {
+  const cls = `${pluginId}-card-${property}`;
+
+  if (!collapsible) {
+    const sectionEl = parent.createDiv();
+    sectionEl.createDiv({ cls: `${pluginId}-card-details-label`, text: label });
+    return sectionEl.createDiv({ cls });
+  }
+
   const collapsibleEl = parent.createEl("details", { cls: `${pluginId}-card-collapsible` });
   const summaryEl = collapsibleEl.createEl("summary", {
     cls: `${pluginId}-card-collapsible-summary`,
-    text: `${label} (${count})`,
+    text: label,
   });
 
   // Keep expanding/collapsing from opening the note on clickable cards
   summaryEl.addEventListener("click", (evt) => evt.stopPropagation());
-  return collapsibleEl.createDiv({ cls: `${pluginId}-card-${name}` });
+  return collapsibleEl.createDiv({ cls });
 }
 
 function renderLinkableValue(
