@@ -187,6 +187,8 @@ export function buildContactCard(
   if (contact.emails.length > 0 || contact.phoneNumbers.length > 0 || contact.socials.length > 0) {
     const detailsEl = card.createDiv({ cls: `${pluginId}-card-details` });
 
+		if (collapsibleDetails) detailsEl.addClass(`${pluginId}-card-details-collapsible`);
+
     // Socials
     if (contact.socials.length > 0) {
 			const socialsEl = collapsibleDetails

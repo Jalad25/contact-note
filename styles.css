@@ -206,6 +206,16 @@
   padding-inline-start: 16px;
 }
 
+.contact-note-card-details-collapsible {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(160px, (100% - 64px) / 3), 1fr));
+}
+
+.contact-note-card-collapsible .contact-note-card-detail-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* Socials, Emails, and Phone Numbers */
 .contact-note-card-emails,
 .contact-note-card-phones,
