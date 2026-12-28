@@ -336,10 +336,11 @@ export class ContactsView extends ItemView {
     const lastNameFirst = this.plugin.configuration.lastNameFirst;
 		const showDetails = this.plugin.configuration.showContactDetails;
 		const collapsibleDetails = this.plugin.configuration.collapsibleDetails;
+		const showDetailLabels = this.plugin.configuration.showDetailLabels;
 
 		// Build contact cards
     for (const contact of filtered) {
-      buildContactCard(this.plugin.manifest.id, this.plugin.app, this.plugin.contactNote, container, contact, { condensed, clickable: true, showDetails: showDetails, lastNameFirst: lastNameFirst, collapsibleDetails: collapsibleDetails });
+      buildContactCard(this.plugin.manifest.id, this.plugin.app, this.plugin.contactNote, container, contact, { condensed, clickable: true, showDetails: showDetails, lastNameFirst: lastNameFirst, collapsibleDetails: collapsibleDetails, showDetailLabels: showDetailLabels });
     }
   }
 }

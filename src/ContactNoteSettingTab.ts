@@ -22,6 +22,7 @@ export interface ContactNoteSettings {
   baseFolderPath: string;
   showLastModified: boolean;
 	collapsibleDetails: boolean;
+	showDetailLabels: boolean;
   frontmatterCustomizations: Record<string, FrontmatterCustomization>;
 }
 
@@ -48,6 +49,7 @@ export const DEFAULT_SETTINGS: ContactNoteSettings = {
   baseFolderPath: "",
   showLastModified: true,
 	collapsibleDetails: false,
+	showDetailLabels: true,
   frontmatterCustomizations: {}
 };
 
@@ -161,6 +163,7 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 
 		this.renderToggleSetting(containerEl, "Show last modified date", "Show the date the contact note was last modified in the top-left corner of the contact card. Applies only to the card rendered inside a contact note, not the panel or base views.", "showLastModified", false);
 		this.renderToggleSetting(containerEl, "Show details as collapsible lists", "Show socials, emails, and phone numbers as separate lists that start collapsed. Applies anywhere contact details are shown, including the panel and base views.", "collapsibleDetails", false);
+		this.renderToggleSetting(containerEl, "Show detail labels", "Show a label above socials, emails, and phone numbers. Labels are always shown when details are collapsible lists. Applies anywhere contact details are shown, including the panel and base views.", "showDetailLabels", false);
 
     /* Frontmatter Properties Customization */
     new Setting(containerEl)
@@ -303,7 +306,8 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 			heading: "Contact card",
 			items: [
 				{ name: "Show last modified date", desc: "Show the date the contact note was last modified in the top-left corner of the contact card. Applies only to the card rendered inside a contact note, not the panel or base views.", control: { type: "toggle", key: "showLastModified" } },
-				{ name: "Show details as collapsible lists", desc: "Show socials, emails, and phone numbers as separate lists that start collapsed. Applies anywhere contact details are shown, including the panel and base views.", control: { type: "toggle", key: "collapsibleDetails" } }
+				{ name: "Show details as collapsible lists", desc: "Show socials, emails, and phone numbers as separate lists that start collapsed. Applies anywhere contact details are shown, including the panel and base views.", control: { type: "toggle", key: "collapsibleDetails" } },
+				{ name: "Show detail labels", desc: "Show a label above socials, emails, and phone numbers. Labels are always shown when details are collapsible lists. Applies anywhere contact details are shown, including the panel and base views.", control: { type: "toggle", key: "showDetailLabels" } }
 			]
 		});
 
