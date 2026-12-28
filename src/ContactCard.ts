@@ -189,7 +189,7 @@ export function buildContactCard(
 
     // Socials
     if (contact.socials.length > 0) {
-			      const socialsEl = createDetailsSection(pluginId, detailsEl, "socials", "Socials", collapsibleDetails);
+			const socialsEl = createDetailsSection(pluginId, detailsEl, "socials", "Socials", collapsibleDetails);
       for (const social of contact.socials) {
         const row = socialsEl.createDiv({ cls: `${pluginId}-card-detail-row` });
         const iconEl = row.createSpan({ cls: `${pluginId}-card-detail-icon` });
