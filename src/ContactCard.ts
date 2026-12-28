@@ -193,7 +193,8 @@ export function buildContactCard(
 
     // Socials
     if (contact.socials.length > 0) {
-			const socialsEl = createDetailsSection(pluginId, detailsEl, "socials", "Socials", collapsibleDetails, showDetailLabels);
+      const socialsField = contactNote.getField("socials");
+      const socialsEl = createDetailsSection(pluginId, detailsEl, "socials", contactNote.getLabel(socialsField!) ?? "", collapsibleDetails, showDetailLabels);
       for (const social of contact.socials) {
         const row = socialsEl.createDiv({ cls: `${pluginId}-card-detail-row` });
         const iconEl = row.createSpan({ cls: `${pluginId}-card-detail-icon` });
@@ -216,7 +217,7 @@ export function buildContactCard(
     // Emails
     if (contact.emails.length > 0) {
       const emailsField = contactNote.getField("emails");
-			const emailsEl = createDetailsSection(pluginId, detailsEl, "emails", "Email", collapsibleDetails, showDetailLabels);
+      const emailsEl = createDetailsSection(pluginId, detailsEl, "emails", contactNote.getLabel(emailsField!) ?? "", collapsibleDetails, showDetailLabels);
       for (const email of contact.emails) {
         const row = emailsEl.createDiv({ cls: `${pluginId}-card-detail-row` });
         const emailIcon = row.createSpan({ cls: `${pluginId}-card-detail-icon` });
@@ -228,7 +229,7 @@ export function buildContactCard(
     // Phone Numbers
     if (contact.phoneNumbers.length > 0) {
       const phoneNumbersField = contactNote.getField("phoneNumbers");
-			const phonesEl = createDetailsSection(pluginId, detailsEl, "phones", "Phone", collapsibleDetails, showDetailLabels);
+      const phonesEl = createDetailsSection(pluginId, detailsEl, "phones", contactNote.getLabel(phoneNumbersField!) ?? "", collapsibleDetails, showDetailLabels);
       for (const phone of contact.phoneNumbers) {
         const row = phonesEl.createDiv({ cls: `${pluginId}-card-detail-row` });
         const phoneIcon = row.createSpan({ cls: `${pluginId}-card-detail-icon` });

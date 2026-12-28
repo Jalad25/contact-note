@@ -10,9 +10,11 @@ export interface FieldDef {
   origin: FieldOrigin;
   defaultValue?: string;
   defaultIcon?: string;
+	defaultLabel?: string;
   allowsInternalLink?: boolean;
   keyOverride?: string;
   icon?: string;
+	label?: string;
 	disabled?: boolean;
 	alwaysEnabled?: boolean;
 }
@@ -20,6 +22,7 @@ export interface FieldDef {
 export interface FrontmatterCustomization {
   keyOverride?: string;
   icon?: string;
+	label?: string;
 	disabled?: boolean;
 }
 
@@ -27,7 +30,7 @@ export interface FrontmatterCustomization {
 
 //#region Constants
 
-const BUILTIN_FIELD_DEFS: readonly Omit<FieldDef, "keyOverride" | "icon" | "disabled">[] = [
+const BUILTIN_FIELD_DEFS: readonly Omit<FieldDef, "keyOverride" | "icon" | "label" | "disabled">[] = [
   { key: "firstName", kind: "scalar", origin: "builtin", alwaysEnabled: true },
   { key: "middleName", kind: "scalar", origin: "builtin", alwaysEnabled: true },
   { key: "lastName", kind: "scalar", origin: "builtin", alwaysEnabled: true },
@@ -35,12 +38,12 @@ const BUILTIN_FIELD_DEFS: readonly Omit<FieldDef, "keyOverride" | "icon" | "disa
   { key: "company", kind: "scalar", origin: "builtin", allowsInternalLink: true, defaultIcon: "building-2" },
   { key: "department", kind: "scalar", origin: "builtin", allowsInternalLink: true, defaultIcon: "network" },
   { key: "title", kind: "scalar", origin: "builtin", allowsInternalLink: true },
-  { key: "emails", kind: "list", origin: "builtin", defaultIcon: "mail" },
-  { key: "phoneNumbers", kind: "list", origin: "builtin", defaultIcon: "phone" },
+  { key: "emails", kind: "list", origin: "builtin", defaultIcon: "mail", defaultLabel: "Email" },
+  { key: "phoneNumbers", kind: "list", origin: "builtin", defaultIcon: "phone", defaultLabel: "Phone" },
   { key: "birthday", kind: "scalar", origin: "builtin", defaultIcon: "cake" },
   { key: "lastInteraction", kind: "scalar", origin: "builtin", defaultIcon: "calendar-clock" },
   { key: "photo", kind: "scalar", origin: "builtin" },
-  { key: "socials", kind: "socials", origin: "builtin" }
+  { key: "socials", kind: "socials", origin: "builtin", defaultLabel: "Socials" }
 ];
 
 const SOCIAL_PLATFORMS: readonly string[] = [
@@ -88,6 +91,11 @@ export class ContactNote {
     return field.defaultIcon;
   }
 
+  // Label shown above the field's values on the contact card, if it has one
+  getLabel(field: FieldDef): string | undefined {
+    return field.label?.trim() || field.defaultLabel;
+  }
+
   applyCustomizations(customizations: Record<string, FrontmatterCustomization> | undefined): void {
     for (const field of this.fields) {
       if (field.origin !== "builtin") continue;
@@ -96,6 +104,7 @@ export class ContactNote {
       const icon = c?.icon?.trim();
       field.keyOverride = keyOverride ? keyOverride : undefined;
       field.icon = icon ? icon : undefined;
+			field.label = c?.label?.trim() || undefined;
 			field.disabled = c?.disabled === true;
     }
   }
