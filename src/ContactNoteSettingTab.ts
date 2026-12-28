@@ -6,7 +6,8 @@ import {
 	apiVersion,
 	Notice,
 	requireApiVersion,
-	SettingDefinitionItem
+	SettingDefinitionItem,
+	ToggleComponent
 } from "obsidian";
 import ContactNotePlugin, { DATA_JSON_SCHEMA_VERSION } from "./main";
 import { FrontmatterCustomization } from "./ContactNote";
@@ -171,7 +172,7 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 			.setHeading();
 
     containerEl.createEl("p", {
-      text: "Override the frontmatter property names this plugin reads from and writes to, and the lucide icons displayed for properties that show one. Leave a field blank to use the default. Renaming a property does not rewrite existing notes or base files. Existing base files that reference old property names will need to be updated manually.",
+      text: "Override the frontmatter property names this plugin reads from and writes to, and the lucide icons displayed for properties that show one. Leave a field blank to use the default. Renaming a property does not rewrite existing notes or base files. Existing base files that reference old property names will need to be updated manually. Turn a property off to hide it on contact cards and leave it out of new contact notes.",
       cls: "setting-item-description",
     });
 
@@ -317,7 +318,7 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 			heading: "Frontmatter properties customization",
 			items: [
 				{ name: " ",
-					desc: "Override the frontmatter property names this plugin reads from and writes to, and the lucide icons displayed for properties that show one. Leave a field blank to use the default. Renaming a property does not rewrite existing notes or base files. Existing base files that reference old property names will need to be updated manually.",
+					desc: "Override the frontmatter property names this plugin reads from and writes to, and the lucide icons displayed for properties that show one. Leave a field blank to use the default. Renaming a property does not rewrite existing notes or base files. Existing base files that reference old property names will need to be updated manually. Turn a property off to hide it on contact cards and leave it out of new contact notes.",
 					render: (setting) => {
 						setting.settingEl.empty();
 						setting.settingEl.addClass(`${this.plugin.manifest.id}-settings-fm-grid-row`);
@@ -340,12 +341,27 @@ export class ContactNoteSettingTab extends PluginSettingTab {
   private renderFrontmatterGrid(containerEl: HTMLElement): void {
     const grid = containerEl.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid` });
 
+		grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Enabled" });
     grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Property" });
     grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Override name" });
     grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-header`, text: "Icon" });
 
 		for (const field of this.plugin.contactNote.getFields()) {
       if (field.origin !== "builtin") continue;
+
+      const enabledCell = grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-cell` });
+      if (!field.alwaysEnabled) {
+        new ToggleComponent(enabledCell)
+          .setValue(this.plugin.contactNote.isEnabled(field))
+          .onChange((value) => {
+            const current = this.plugin.configuration.frontmatterCustomizations[field.key] ?? {};
+            const next: FrontmatterCustomization = { ...current };
+            if (value) delete next.disabled;
+            else next.disabled = true;
+            this.setOrClearCustomization(field.key, next);
+            void this.plugin.saveConfiguration();
+          });
+      }
 
       grid.createDiv({ cls: `${this.plugin.manifest.id}-settings-fm-grid-name`, text: field.key });
 
@@ -395,7 +411,7 @@ export class ContactNoteSettingTab extends PluginSettingTab {
 
 	// Set or clear frontmatter customizations
   private setOrClearCustomization(key: string, c: FrontmatterCustomization): void {
-    if (c.keyOverride || c.icon) {
+    if (c.keyOverride || c.icon || c.disabled) {
       this.plugin.configuration.frontmatterCustomizations[key] = c;
     } else {
       delete this.plugin.configuration.frontmatterCustomizations[key];
