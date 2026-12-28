@@ -194,6 +194,10 @@ If the `photo` path is not set, the contact card displays a default person icon 
 
 By default, socials, emails, and phone numbers are always visible on the contact card. Enable **Show details as collapsible lists** in the plugin settings to show each one as a separate list that starts collapsed, labeled with its name. Click a label to expand or collapse its list.
 
+### Detail Labels
+
+Socials, emails, and phone numbers each have a label above them on the contact card. Disable **Show detail labels** in the plugin settings to hide the labels. Labels are always shown when **Show details as collapsible lists** is enabled, since they are used to expand and collapse each list.
+
 ### Internal Links
 
 The `title`, `company`, and `department` properties accept Obsidian internal links (`[[Some Note]]` or `[[some-note|Display Text]]`). When the linked note exists in the vault, the contact card renders the value as a clickable internal link with hover preview support. When the linked note does not exist, the card renders the display text as plain text.
@@ -256,6 +260,10 @@ Select any letter in the alphabet bar to filter contacts whose last name starts 
 
 When **Show contact details** is enabled, the panel also follows the **Show details as collapsible lists** plugin setting. Expanding a list does not open the contact note. See [Collapsible Details](#collapsible-details).
 
+### Detail Labels
+
+When **Show contact details** is enabled, the panel also follows the **Show detail labels** plugin setting. See [Detail Labels](#detail-labels).
+
 ## Contacts View in a Base
 
 There are two commands for adding a contacts view to a base:
@@ -292,6 +300,10 @@ The contacts view exposes three toggles in the Bases options panel under **Displ
 ### Collapsible Details
 
 When **Show contact details** is enabled, base views also follow the **Show details as collapsible lists** plugin setting. Expanding a list does not open the contact note. An open base shows a change to this setting the next time it refreshes. See [Collapsible Details](#collapsible-details).
+
+### Detail Labels
+
+When **Show contact details** is enabled, base views also follow the **Show detail labels** plugin setting. An open base shows a change to this setting the next time it refreshes. See [Detail Labels](#detail-labels).
 
 ### Default New Base Configuration
 
@@ -382,6 +394,7 @@ The simplest way to add a contacts view to an existing base is to run **Add cont
 | Setting | Description | Default |
 |---|---|---|
 | New base folder path | Folder where new contacts bases are created, relative to the vault root. Leave empty to place them in the vault root. | *(empty)* |
+| Show detail labels | Show a label above socials, emails, and phone numbers. Labels are always shown when details are collapsible lists. Applies anywhere contact details are shown, including the panel and base views. | Enabled |
 
 > The base file name and the in-base view name are entered in the dialog opened by **Create new base with contacts view** or **Add contacts view to base**, not in settings.
 
